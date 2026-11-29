@@ -2123,9 +2123,12 @@
     light.front_garden_light_birch:
       friendly_name: front_garden_light_birch
       state: 'on'
-      color_mode: color_temp
-      color_temp_kelvin: 2700
-      brightness: 220
+      color_mode: rgb
+      rgb_color:
+      - 0
+      - 200
+      - 50
+      brightness: 219
     light.front_garden_light_maple:
       friendly_name: front_garden_light_maple
       state: 'on'
