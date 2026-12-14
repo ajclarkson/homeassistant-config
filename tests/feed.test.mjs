@@ -105,7 +105,7 @@ test('wording table: every acted or declined reason in the catalogue snapshot ha
 });
 
 test('wording table: sentences read only declared facts, never print a placeholder, and survive null facts', () => {
-  const SAMPLE = { lux: 85, lux_threshold: 40, source: 'input_boolean.kitchen_cooking', hold: 'binary_sensor.kitchen_monitor', theme: 'halloween', minutes: 30, scene: 'cosy_evening', mode: 'baseline_night', rooms: 'parlour,home_office', skipped: 'bedroom', room: 'home_office', temp: 31.26, target: 21, clamped_from: 27, credited: 120, balance: 3400, count: 2, indoor: 26.4, outdoor: 18.2, problem: 'unreadable', modifier: 'guest', cause: 'boundary', privacy: 'on', person: 'adam', time: '07:15', hours: 12 };
+  const SAMPLE = { lux: 85, lux_threshold: 40, source: 'input_boolean.kitchen_cooking', hold: 'binary_sensor.kitchen_monitor', theme: 'halloween', minutes: 30, scene: 'cosy_evening', mode: 'baseline_night', rooms: 'parlour,home_office', skipped: 'bedroom', room: 'home_office', temp: 31.26, target: 21, clamped_from: 27, credited: 120, moisture: 27.3, threshold: 35, age_minutes: 400, balance: 3400, count: 2, indoor: 26.4, outdoor: 18.2, problem: 'unreadable', modifier: 'guest', cause: 'boundary', privacy: 'on', person: 'adam', time: '07:15', hours: 12 };
   const hass = mk({ 'binary_sensor.kitchen_monitor': { state: 'on', attributes: { friendly_name: 'Kitchen monitor' } } });
   const strict = (declaredKeys, values) => new Proxy(Object.fromEntries(declaredKeys.map((k) => [k, values(k)])), {
     get(target, prop) { if (typeof prop === 'string' && !(prop in target)) throw new Error(`reads undeclared fact "${prop}"`); return target[prop]; },
@@ -163,7 +163,7 @@ test('wording table: sentences for the garden, heating, house, energy and cat re
   assert.equal(text('lighting:theme_scene_settled', { theme: null }), 'Light effects started · theme scene on');
   assert.equal(text('lighting:no_lights_in_theme_roles', { theme: null }), 'Effects not started: no lights set up for this theme');
   assert.equal(text('lighting:automation_disabled_restore', {}), 'Porch light back to its look · porch automation is off');
-  assert.equal(text('energy:points_increased', { credited: 120, balance: 3400 }), 'Octopus points credited (+120) · balance 3400');
+  assert.equal(text('energy:points_increased', { credited: 120, moisture: 27.3, threshold: 35, age_minutes: 400, balance: 3400 }), 'Octopus points credited (+120) · balance 3400');
   assert.equal(text('energy:points_increased', { credited: null, balance: null }), 'Octopus points credited');
   assert.equal(text('energy:sessions_joined', { count: 1 }), 'Joined 1 power down session');
   assert.equal(text('energy:sessions_joined', { count: 1e9 }), 'Joined 1000 power down sessions', 'clamped');

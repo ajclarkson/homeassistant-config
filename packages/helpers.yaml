@@ -103,6 +103,10 @@ input_boolean:
     mo_notifications_eating_enabled:
         name: Mo Notifications Eating Enabled
 
+    # Bonsai Helpers
+    parlour_automation_bonsai_alert_enabled:
+        name: Parlour bonsai dry alert
+
 input_number:
     # Heating Temperatures
     global_temperature_minimum:
@@ -308,6 +312,15 @@ input_number:
         max: 168
         step: 1
         unit_of_measurement: h
+
+    # Bonsai Settings
+    parlour_automation_bonsai_dry_threshold:
+        name: Parlour bonsai dry threshold
+        min: 0
+        max: 100
+        step: 0.5
+        unit_of_measurement: "%"
+        mode: box
 
 input_datetime:
     # Kitchen evening scene: from sunset until this time the lights automation uses the room's evening scene.

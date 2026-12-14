@@ -49,7 +49,7 @@ test('every theme: tile glyphs read on their fills (3:1), including the declined
   for (const [name, t] of Object.entries(Raw.THEMES)) {
     const pairs = Object.entries(Raw.SUBSYSTEMS).map(([id, s]) => [`subsystem ${id}`, t[s.tile], t[s.ink]])
       .concat([['outside', t.outside, t.outsideInk], ['bins', t.bins, t.binsInk], ['attention', t.attention, t.attentionInk], ['occupied room', t.occupied, t.occupiedInk]]);
-    assert.equal(Object.keys(Raw.SUBSYSTEMS).length, 13, 'all 13 homerun subsystems have tile tokens');
+    assert.equal(Object.keys(Raw.SUBSYSTEMS).length, 14, 'all 14 homerun subsystems have tile tokens');
     for (const [what, fill, ink] of pairs) assert.ok(ratio(ink, fill) >= 3, `${name}: ${what} glyph on tile ${ratio(ink, fill).toFixed(2)}`);
     assert.ok(ratio(t.textSecondary, t.tileIdle) >= 3, `${name}: empty-room glyph on the idle tile`);
     assert.ok(ratio(t.text, t.tileIdle) >= 4.5, `${name}: text on the idle tile`);
