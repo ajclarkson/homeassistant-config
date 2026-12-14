@@ -3140,6 +3140,35 @@
       "subsystem": "sonos"
     },
     {
+      "automation_id": "parlour:bonsai",
+      "location": "parlour",
+      "reasons": {
+        "automation_disabled": {
+          "facts": [],
+          "outcome": "declined"
+        },
+        "dry_notified": {
+          "facts": [
+            "moisture",
+            "threshold"
+          ],
+          "outcome": "acted"
+        },
+        "moist_enough": {
+          "facts": [],
+          "outcome": "ignored"
+        },
+        "sensor_stale_notified": {
+          "facts": [
+            "age_minutes",
+            "moisture"
+          ],
+          "outcome": "acted"
+        }
+      },
+      "subsystem": "bonsai"
+    },
+    {
       "automation_id": "parlour:heating",
       "location": "parlour",
       "reasons": {

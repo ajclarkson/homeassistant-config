@@ -362,6 +362,7 @@
     energy: { noun: 'Energy', icon: 'bolt', tile: 'subEnergy', ink: 'subEnergyInk' },
     cameras: { noun: 'Cameras', icon: 'camera', tile: 'subCameras', ink: 'subCamerasInk' },
     fan: { noun: 'Fan', icon: 'fan', tile: 'subFan', ink: 'subFanInk' },
+    bonsai: { noun: 'Bonsai', icon: 'droplet', tile: 'subShower', ink: 'subShowerInk' },
     shower: { noun: 'Shower', icon: 'droplet', tile: 'subShower', ink: 'subShowerInk' },
     sonos: { noun: 'Speakers', icon: 'speaker', tile: 'subSonos', ink: 'subSonosInk' },
     house_mode: { noun: 'House mode', icon: 'home', tile: 'subHouseMode', ink: 'subHouseModeInk' },
@@ -425,6 +426,7 @@
   const COUNT_MAX = 1000;
   const fmtCount = (v) => { const n = num(v); return n === null ? null : clampInt(n, 0, COUNT_MAX); };
   const POINTS_MAX = 100000000;
+  const fmtPercent = (v) => { const n = num(v); return n === null ? '' : `${Math.round(Math.min(100, Math.max(0, n)) * 10) / 10}%`; };
   const fmtPoints = (v) => { const n = num(v); return n === null ? '' : String(clampInt(n, 0, POINTS_MAX)); };
   // A room fact is a key ("home_office"), a comma-joined list of keys, or a name already in words.
   const roomName = (v) => {
@@ -527,6 +529,9 @@
     'cameras:house_not_away': () => 'Cameras off · house at home',
     'cameras:sleep_kitchen_camera_on': () => 'Kitchen camera on for Mo · house asleep',
     'energy:adam': () => 'Cheap power tip sent to Adam',
+    'bonsai:automation_disabled': () => 'Bonsai not checked · dry alert is off',
+    'bonsai:dry_notified': (f) => `Bonsai needs water · soil at ${fmtPercent(f.moisture) || 'a low level'}${fmtPercent(f.threshold) ? `, dry below ${fmtPercent(f.threshold)}` : ''}`,
+    'bonsai:sensor_stale_notified': (f) => `Bonsai soil sensor has gone quiet${num(f.age_minutes) === null ? '' : ` · last reading ${fmtMinutes(f.age_minutes)} ago`}`,
     'energy:adam_and_sarah': () => 'Cheap power tip sent to Adam and Sarah',
     'energy:cheap_windows': () => 'Heads-up sent · cheap power tomorrow',
     'energy:negative_windows': () => 'Heads-up sent · free power tomorrow',
