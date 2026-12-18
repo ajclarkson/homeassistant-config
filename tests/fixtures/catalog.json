@@ -3164,6 +3164,13 @@
             "moisture"
           ],
           "outcome": "acted"
+        },
+        "wet_notified": {
+          "facts": [
+            "moisture",
+            "threshold"
+          ],
+          "outcome": "acted"
         }
       },
       "subsystem": "bonsai"
@@ -3444,6 +3451,62 @@
         }
       },
       "subsystem": "heating"
+    },
+    {
+      "automation_id": "parlour:bonsai_pump",
+      "location": "parlour",
+      "reasons": {
+        "automation_disabled": {
+          "facts": [],
+          "outcome": "declined"
+        },
+        "pump_already_off": {
+          "facts": [],
+          "outcome": "ignored"
+        },
+        "pump_finished_notified": {
+          "facts": [
+            "run_minutes"
+          ],
+          "outcome": "acted"
+        },
+        "pump_started_notified": {
+          "facts": [
+            "moisture",
+            "run_minutes"
+          ],
+          "outcome": "acted"
+        },
+        "pump_state_sync": {
+          "facts": [],
+          "outcome": "ignored"
+        },
+        "pump_stuck_notified": {
+          "facts": [
+            "run_minutes"
+          ],
+          "outcome": "acted"
+        },
+        "watering_confirmed_notified": {
+          "facts": [
+            "moisture_now",
+            "moisture_start"
+          ],
+          "outcome": "acted"
+        },
+        "watering_not_effective_notified": {
+          "facts": [
+            "moisture_now",
+            "moisture_start"
+          ],
+          "outcome": "acted"
+        },
+        "watering_result_unknown_notified": {
+          "facts": [],
+          "outcome": "acted"
+        }
+      },
+      "subsystem": "bonsai_pump"
     }
   ],
   "schema": "home.catalog.v1"

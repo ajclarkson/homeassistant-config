@@ -322,6 +322,23 @@ input_number:
         unit_of_measurement: "%"
         mode: box
 
+    parlour_automation_bonsai_wet_threshold:
+        name: Parlour bonsai wet threshold
+        min: 0
+        max: 100
+        step: 0.5
+        unit_of_measurement: "%"
+        mode: box
+
+    # -1 means the soil reading was unusable when the pump started.
+    parlour_automation_bonsai_moisture_at_start:
+        name: Parlour bonsai moisture at pump start
+        min: -1
+        max: 100
+        step: 0.01
+        unit_of_measurement: "%"
+        mode: box
+
 input_datetime:
     # Kitchen evening scene: from sunset until this time the lights automation uses the room's evening scene.
     # No initial: initial is applied on every restart and would undo a change made in Pulse. With none, a new
